@@ -1,0 +1,48 @@
+.vs-paper{
+ --key:#f0f0f0;--pressed:#e8e8e8;--tray:#1c1c1c;--key-dark:#333;
+ --motion:cubic-bezier(.16,1,.3,1);font:400 14px/20px var(--fp-font-family-sans,system-ui);letter-spacing:-.008em;color:#000
+}
+.vs-paper button{touch-action:manipulation;transition:background-color .25s var(--motion)}
+.vs-paper button:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.vs-top{position:absolute;inset:47px 8px auto;display:flex;justify-content:space-between;pointer-events:none}
+.vs-top button{display:grid;place-items:center;pointer-events:auto;height:48px;padding-inline:23px;color:white;background:#000;border-radius:19px}
+.vs-top [data-close]{width:48px;padding:0;border-radius:50%;color:#000;background:var(--key)}
+.vs-top [data-close]:is(:active,:hover),.vs-shelf button:is(:active,:hover){background:var(--pressed)}
+.vs-tools{position:absolute;inset:auto 0 0;height:178px;color:white;z-index:1;background:#080808;border-radius:27px 27px 0 0;overflow:hidden}
+.vs-inks{display:flex;padding:9px 10px;justify-content:space-between;align-items:center}
+.vs-inks button{width:46px;height:46px;border-radius:50%;background:var(--ink);position:relative;transition:transform .25s var(--motion)}
+.vs-inks button:first-child{background:#171717}
+.vs-inks button:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff21}
+.vs-inks button[aria-pressed=true]:after{box-shadow:inset 0 0 0 2px white,inset 0 0 0 4px #080808}
+.vs-inks button:active{transform:scale(.9)}
+.vs-tray{position:absolute;inset:65px 0 0;background:var(--tray);border-radius:23px 23px 0 0;overflow:hidden}
+.vs-tray button{position:absolute;display:grid;place-items:center}
+.vs-tray [data-undo],.vs-tray [data-redo]{inset:17px auto auto 10px;width:49px;height:49px;border-radius:50%;background:var(--key-dark)}
+.vs-tray [data-redo]{left:62px;transform:scaleX(-1)}
+.vs-tray button:is([data-undo],[data-redo]) svg{width:21px;height:21px;stroke-width:2}
+.vs-tray button:disabled{opacity:1;color:#fff4}
+.vs-tray button:not(:disabled):is([data-undo],[data-redo]):hover{background:#444}
+.vs-tray .vs-tool{height:75px;top:9px;left:121px;width:67px;align-items:start;transition:translate .38s var(--motion);translate:0 10px}
+.vs-tray .vs-tool svg{pointer-events:none;overflow:visible;filter:drop-shadow(2px 3px 4px #0007)}
+.vs-tray [data-marker]{left:194px}
+.vs-tray .vs-tool[aria-pressed=true]{translate:0 -3px}
+.vs-tray .vs-tool:focus-visible{border-radius:19px}
+.vs-tray [data-width]{left:275px;top:14px;width:63px;height:63px;border-radius:50%;background:var(--key-dark)}
+.vs-tray [data-width] i{position:relative;width:53px;height:53px;border-radius:50%;background:var(--pigment)}
+.vs-tray [data-width] i:after{content:"";position:absolute;inset:0;margin:auto;width:var(--dot,5px);height:var(--dot,5px);border-radius:50%;background:var(--contrast,#fff)}
+.vs-width{position:absolute;z-index:3;bottom:186px;right:8px;display:flex;gap:3px;padding:4px;background:var(--tray);border-radius:23px}
+.vs-width button{width:52px;height:52px;display:grid;place-items:center;border-radius:19px;color:white}
+.vs-width button:before{content:"";border-radius:50%;width:var(--size);height:var(--size);background:currentColor}
+.vs-width button[aria-pressed=true]{background:white;color:black}
+.vs-shelf{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;padding:36px 8px 34px;background:#fff;color:#000}
+.vs-shelf h1{margin:0;font:400 17px/24px var(--fp-font-family-sans,system-ui);letter-spacing:-.008em;text-align:center;padding:16px 0 28px}
+.vs-shelf main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;overflow:auto;align-content:start;flex:1;scrollbar-width:none;padding-bottom:24px;touch-action:pan-y;overscroll-behavior:contain}
+.vs-shelf main button{display:flex;flex-direction:column;padding:9px 9px 15px;gap:13px;border-radius:23px;background:var(--key);text-align:left}
+.vs-shelf main span{padding-inline:14px}
+.vs-shelf img{display:block;object-fit:contain;background:white;width:100%;height:182px;border-radius:14px;pointer-events:none}
+.vs-shelf main p{grid-column:1/-1;margin:24px;color:rgb(0 0 0/.56);text-align:center}
+.vs-shelf footer{display:grid;gap:3px}
+.vs-shelf footer button{height:63px;border-radius:19px;background:var(--key)}
+.vs-shelf footer [data-new]{background:#000;color:white}
+.vs-shelf footer [data-new]:hover{background:#1c1c1c}
+@media(prefers-reduced-motion:reduce){.vs-paper button{transition:none!important}}

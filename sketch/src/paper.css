@@ -1,0 +1,21 @@
+.vs-paper{position:absolute;inset:0;background:#fff;color:#171718;font:400 16px/1.25 var(--fp-font-family-sans,Arial);overflow:hidden;isolation:isolate}
+.vs-paper *{box-sizing:border-box}
+.vs-paper [hidden]{display:none!important}
+.vs-paper button{appearance:none;border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:0;-webkit-tap-highlight-color:transparent}
+.vs-paper button:disabled{opacity:.38;cursor:default}
+.vs-paper button:active{filter:brightness(.88)}
+.vs-paper>canvas{display:block;position:absolute;inset:0 0 auto;width:360px;height:624px;touch-action:none;cursor:crosshair}
+.vs-guide{position:absolute;inset:104px 0 auto;width:360px;height:492px;object-fit:contain;opacity:.24;pointer-events:none;mix-blend-mode:multiply}
+.vs-top{z-index:4}
+.vs-tab{pointer-events:auto;position:absolute;left:48%;top:0;display:flex;transform:translateX(-50%);align-items:center}
+.vs-top .vs-tab button{height:48px;font-size:16px;padding-inline:4px;color:#181818;background:none;white-space:nowrap}
+.vs-tab [data-tools]{width:37px}
+.vs-tab [data-tools] i{display:block;width:10px;height:10px;transform:translateY(-2px) rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;transition:transform .22s}
+.vs-tab [aria-expanded=true] i{transform:translateY(3px) rotate(225deg)}
+.vs-drawer{z-index:3;position:absolute;left:8px;right:8px;top:98px;background:white;border-radius:24px;padding:4px;max-height:435px;overflow:auto;scrollbar-width:none;touch-action:pan-y;overscroll-behavior:contain;box-shadow:0 8px 42px #0002;animation:unfurl .4s var(--motion) both;transform-origin:50% 0}
+.vs-drawer button{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:68px;border-radius:20px;padding:8px 12px 8px 20px;background:#f1f1f1;font-size:16px;text-align:left;touch-action:pan-y}
+.vs-drawer h3,.vs-drawer p{font:inherit;text-align:center;padding:5px}
+.vs-drawer button+button{margin-top:3px}
+.vs-drawer small{display:block;color:#656565;font-size:13px}
+.vs-drawer b{font:inherit;display:block;min-width:79px;background:#141414;color:white;text-align:center;padding:11px 10px;border-radius:16px}
+@keyframes unfurl{from{opacity:0;clip-path:inset(0 19% 99% round 20px)}to{opacity:1;clip-path:inset(0 round 20px)}}

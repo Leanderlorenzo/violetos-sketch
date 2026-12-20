@@ -1,0 +1,9 @@
+@import './ink.css';
+@import './paper.css';
+@import './sketch.css';
+@font-face{font-family:Inter;src:url(./inter.woff2)}
+body{margin:0;overflow:hidden;height:100dvh;background:#eee;user-select:none;-webkit-user-select:none;--fp-font-family-sans:Inter,system-ui}
+#app{position:absolute;left:50%;top:50%;width:360px;height:800px;transform:translate(-50%,-50%) scale(var(--scale))}
+[role=status]{position:absolute;z-index:6;top:98px;left:50%;transform:translateX(-50%);background:#161616;color:white;padding:10px 16px;border-radius:20px;font:14px Inter,sans-serif;white-space:nowrap;pointer-events:none}
+[role=status]:empty{display:none}
+@media(prefers-reduced-motion:reduce){.vs-drawer{animation:none}}

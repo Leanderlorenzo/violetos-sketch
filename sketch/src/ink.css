@@ -1,0 +1,11 @@
+.vi-ink{display:block;flex:none;overflow:visible;pointer-events:none}
+.vi-ink .vi-pass:not(:first-child){opacity:0}
+@keyframes vi-a{0%,100%{opacity:1}33.33%{opacity:0}}
+@keyframes vi-b{0%,66.66%,100%{opacity:0}33.33%{opacity:1}}
+@keyframes vi-c{0%,100%{opacity:0}66.66%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+ .vi-ink .vi-pass{animation:vi-a .44s step-end 2}
+ .vi-ink .vi-pass:nth-child(2){animation-name:vi-b}
+ .vi-ink .vi-pass:nth-child(3){animation-name:vi-c}
+ :is(button:hover,button:focus-visible,:host(:hover)) .vi-ink .vi-pass{animation-iteration-count:infinite}
+}
